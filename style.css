@@ -539,6 +539,17 @@ a {
   color: var(--color-text-muted);
 }
 
+/* Promise */
+.promise {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: 1.2em;
+}
+
+.promise li + li {
+  margin-top: 12px;
+}
+
 /* Footer */
 .footer {
   padding: 32px 0;
@@ -561,7 +572,7 @@ a {
   .header__inner {
     flex-wrap: wrap;
     height: auto;
-    padding: 12px 0;
+    padding: 12px 24px;
     row-gap: 8px;
   }
 

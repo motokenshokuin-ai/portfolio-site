@@ -71,24 +71,7 @@ a {
 }
 
 /* Hero */
-.hero {
-  padding: 160px 0 140px;
-  text-align: center;
-  background: linear-gradient(rgba(20, 30, 40, 0.55), rgba(20, 30, 40, 0.55)), url("assets/hero-suzuka.jpg");
-  background-size: cover;
-  background-position: center;
-  color: #fff;
-}
 
-.hero__eyebrow {
-  color: #fff;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-  opacity: 0.9;
-}
 
 .hero__title-part {
   display: inline-block;
@@ -106,13 +89,6 @@ a {
   word-break: keep-all;
 }
 
-.hero__lead {
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 560px;
-  margin: 0 auto 40px;
-  word-break: keep-all;
-  overflow-wrap: break-word;
-}
 
 .button {
   display: inline-block;
@@ -582,9 +558,6 @@ a {
 
 /* Responsive */
 @media (max-width: 600px) {
-  .hero {
-    padding: 96px 0 72px;
-  }
 
   .hero__title {
     font-size: 1.7rem;
@@ -643,4 +616,180 @@ a {
     object-fit: contain;
     background: #fff;
   }
+}
+
+/* ===== 2026-12-24 親しみやすさの調整: 色・余白・見出し・角丸・見本の見せ方 ===== */
+:root {
+  --color-bg: #fffdfa;
+  --color-bg-alt: #f7f2ea;
+  --color-text: #2e2a27;
+  --color-text-muted: #625a52;
+  --color-accent: #2a6aa8;
+  --color-accent-soft: #e9f1f9;
+  --color-border: #ebe3d8;
+  --color-warm: #d98c4a;
+}
+.header { background: rgba(255, 253, 250, 0.94); }
+
+.section { padding: 80px 0; }
+.section__title { margin-bottom: 40px; }
+.section__title::after {
+  content: ""; display: block; width: 40px; height: 4px; margin: 10px auto 0;
+  border-radius: 4px; background: var(--color-warm);
+}
+.results__lead, .contact__lead { margin-top: -20px; }
+
+.button { box-shadow: 0 6px 18px rgba(20, 60, 100, 0.25); }
+
+/* 見本: 1件ずつカードにして、書類は「紙」に見せる */
+.works { gap: 24px; }
+.work-card {
+  background: #fff; border: 1px solid var(--color-border); border-radius: 18px;
+  padding: 12px 16px 20px; box-shadow: 0 6px 20px rgba(100, 74, 40, 0.07);
+}
+.work-card__thumb {
+  aspect-ratio: 4 / 3; margin: 0 -4px 14px; padding: 12px 12px 0;
+  background: #f3ede3; border-radius: 12px;
+}
+.work-card__thumb img {
+  width: 100%; height: 100%; object-fit: cover; object-position: top;
+  background: #fff; border-radius: 6px 6px 0 0; box-shadow: 0 2px 10px rgba(80, 60, 30, 0.12);
+}
+.work-card__thumb img[src*="daily-report"],
+.work-card__thumb img[src*="accounting"],
+.work-card__thumb img[src*="invoice"] { object-fit: contain; background: transparent; box-shadow: none; padding-bottom: 12px; }
+.work-card__thumb img[src*="meeting"] { transform: scale(1.18); transform-origin: 50% 6%; clip-path: inset(0 7.6% 0 7.6%); }
+.work-card__link {
+  margin: 2px 6px 0 0; padding: 8px 16px; border-radius: 999px; background: var(--color-accent-soft);
+}
+
+/* お約束: 箇条書きを1枚ずつに */
+.promise { list-style: none; padding: 0; }
+.promise li {
+  position: relative; background: #fff; border: 1px solid var(--color-border);
+  border-radius: 16px; padding: 16px 18px 16px 52px;
+}
+.promise li::before {
+  content: ""; position: absolute; left: 16px; top: 19px; width: 24px; height: 24px;
+  border-radius: 50%; background: #fbeedd;
+}
+.promise li::after {
+  content: ""; position: absolute; left: 25px; top: 24px; width: 5px; height: 10px;
+  border: solid #a4601f; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+
+.results__stat, .skill-card { border-radius: 16px; }
+.about__photo img { border-radius: 20px; }
+.contact__info__channel {
+  background: #fff; border: 1px solid var(--color-border); border-radius: 18px; padding: 22px 18px;
+}
+.footer { background: var(--color-bg-alt); }
+
+@media (max-width: 600px) {
+  .header__inner { padding-top: 10px; padding-bottom: 6px; row-gap: 0; }
+  .nav { gap: 0; justify-content: space-between; }
+  .nav a { padding: 6px 0; }
+  .section { padding: 52px 0; }
+  .section__title { font-size: 1.5rem; margin-bottom: 30px; }
+
+
+  /* 成果の数字は横並びにして縦を節約 */
+  .results__stats { gap: 10px; margin-bottom: 24px; }
+  .results__stat { display: grid; grid-template-columns: 7.5em 1fr; align-items: center; padding: 14px 16px; text-align: left; }
+  .results__stat-value { margin: 0; font-size: 2rem; }
+
+  .about__photo { order: -1; max-width: none; }
+  .about__photo img { aspect-ratio: 4 / 3; object-fit: cover; object-position: center 62%; }
+  .about { gap: 24px; }
+  .about__meta { align-items: stretch; gap: 0; margin-top: 8px; }
+  .about__meta > div { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-top: 1px dashed #d9cdbb; }
+  .about__meta dt { margin: 0; }
+
+  .skills { gap: 10px; }
+  .skill-card { padding: 14px 18px; border-left: 4px solid #efc9a2; }
+  .skill-card h3 { margin-bottom: 2px; }
+}
+
+/* ===== 冒頭・約束・区切り・お問い合わせ ===== */
+:root { --font-round: "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif; }
+
+.button { padding: 13px 26px; }
+.button--sub { background: #fff; color: var(--color-accent); box-shadow: inset 0 0 0 2px var(--color-accent); }
+
+/* 冒頭: 写真は明るいまま見せ、文字は写真の外へ */
+.hero-b { background: var(--color-bg-alt); padding: 40px 0 56px; }
+.hero-b__inner {
+  display: grid; grid-template-columns: 1.15fr 1fr; grid-template-areas: "body photo" "help help";
+  gap: 36px 40px; align-items: center;
+}
+.hero-b__photo {
+  grid-area: photo; align-self: stretch; min-height: 380px; border-radius: 28px;
+  background: url("assets/hero-suzuka-srgb.jpg") 65% 100% / auto 130% no-repeat;
+  box-shadow: 0 14px 34px rgba(60, 80, 100, 0.18);
+}
+.hero-b__body { grid-area: body; }
+.hero-b__hello {
+  display: inline-block; margin: 0 0 14px; padding: 5px 16px; border-radius: 999px;
+  background: #fff; border: 1px solid #f0d3b4; color: #8a4f17; font-family: var(--font-round); font-size: 0.9rem;
+}
+.hero-b .hero__title { font-size: 2.1rem; line-height: 1.55; letter-spacing: 0.02em; text-shadow: none; margin-bottom: 14px; }
+.hero-b__lead { margin: 0 0 24px; color: var(--color-text-muted); line-break: strict; }
+.hero-b__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.help { grid-area: help; }
+.help__title { margin: 0 0 14px; font-size: 1rem; text-align: center; }
+.help ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.help li { background: #fff; border-radius: 18px; padding: 16px 14px; text-align: center; box-shadow: 0 4px 14px rgba(100, 74, 40, 0.07); }
+.help svg { display: block; width: 44px; height: 44px; margin: 0 auto 8px; }
+.help strong { display: block; font-size: 0.92rem; line-height: 1.5; }
+.help span { display: block; margin-top: 4px; font-size: 0.76rem; line-height: 1.6; color: var(--color-text-muted); }
+
+.section__lead { margin: -20px 0 32px; text-align: center; color: var(--color-text-muted); font-size: 0.92rem; font-family: var(--font-round); }
+
+/* 山の稜線の区切り(自作SVG) */
+#promise, #about, #contact, .footer { position: relative; }
+#promise, #about, #contact { margin-top: 28px; }
+#promise::before, #about::before, #contact::before, .footer::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 28px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f2ea' d='M0 28V20C28 19 46 7 70 9S108 22 134 19S178 3 206 4S246 20 272 18S314 8 338 11S380 21 400 17V28Z'/%3E%3C/svg%3E") center / 100% 100%;
+}
+#contact { padding-bottom: 64px; }
+.footer { border-top: 0; margin-top: 0; background: #efe7da; }
+.footer::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 28' preserveAspectRatio='none'%3E%3Cpath fill='%23efe7da' d='M0 28V16C30 20 58 6 90 8S140 24 176 20S232 2 262 6S306 22 338 20S380 10 400 12V28Z'/%3E%3C/svg%3E");
+}
+
+.work-card__tag { font-family: var(--font-round); }
+.work-card__own { background: #fbf6ee; border: 0; border-radius: 12px; padding: 14px; }
+
+.promise { display: grid; gap: 12px; }
+.promise li + li { margin-top: 0; }
+.promise li { padding: 16px 18px 16px 72px; }
+.promise li::before, .promise li::after { content: none; }
+.promise svg { position: absolute; left: 16px; top: 18px; width: 42px; height: 42px; }
+.promise strong { display: block; margin-bottom: 2px; }
+
+.contact-card { max-width: 560px; margin: 0 auto; background: #fff; border-radius: 22px; padding: 24px 20px; text-align: center; box-shadow: 0 8px 26px rgba(100, 74, 40, 0.09); }
+.contact-card svg { width: 52px; height: 52px; }
+.contact-card .contact__info__channel { border: 0; padding: 6px 0 0; }
+
+@media (max-width: 600px) {
+  .hero-b { padding: 0 0 40px; }
+  .hero-b__inner { display: block; padding: 0; }
+  .hero-b__photo { min-height: 0; height: 230px; border-radius: 0; box-shadow: none; background-size: max(120%, 450px) auto; background-position: 55% 100%; }
+  .hero-b__body {
+    position: relative; margin: -28px 12px 0; padding: 22px 20px 24px; background: #fff;
+    border-radius: 24px; box-shadow: 0 10px 28px rgba(100, 74, 40, 0.10);
+  }
+  .hero-b__hello { background: #fbeedd; border: 0; font-size: 0.82rem; margin-bottom: 10px; }
+  .hero-b .hero__title { font-size: 1.55rem; margin-bottom: 10px; }
+  .hero-b__lead { font-size: 0.92rem; margin-bottom: 18px; }
+  .hero-b__actions { flex-wrap: nowrap; gap: 8px; }
+  .hero-b__actions .button { flex: 1; padding: 12px 6px; text-align: center; font-size: 0.88rem; white-space: nowrap; }
+  .contact-card { padding: 22px 10px; }
+  .contact-card .contact__info__channel { font-size: 0.88rem; }
+  .help { margin: 28px 20px 0; }
+  .help ul { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .help li { padding: 14px 10px; }
+  .work-card__link { display: block; margin: 8px 0 0; padding: 10px 16px; text-align: center; }
 }

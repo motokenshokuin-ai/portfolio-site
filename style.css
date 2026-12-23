@@ -385,6 +385,27 @@ a {
   color: var(--color-accent);
 }
 
+.work-card__own {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.work-card__own h4 {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+}
+
+.work-card .work-card__own p {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+}
+
+.work-card .work-card__own p.work-card__own-flow {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
 /* Contact */
 .contact__lead {
   text-align: center;
